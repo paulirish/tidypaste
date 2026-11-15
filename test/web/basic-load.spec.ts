@@ -36,7 +36,7 @@ test('should load the page without errors or 404s', async ({page}) => {
   expect(consoleErrors, `Found console errors: ${consoleErrors.join(', ')}`).toHaveLength(0);
 
   // Basic check that the page rendered
-  await expect(page.locator('h1')).toHaveText('MarkPaste');
+  await expect(page.locator('h1')).toHaveText('TidyPaste');
 });
 
 test('should paste HTML and update all 2 markdown outputs', async ({page}) => {

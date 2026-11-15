@@ -52,17 +52,17 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Build, test, and verify MarkPaste.app
+      - name: Build, test, and verify TidyPaste.app
         run: |
           pnpm run test:node
-          lipo -info dist/MarkPaste.app/Contents/MacOS/mp
-          codesign --verify --deep --strict --verbose=2 dist/MarkPaste.app
-          ditto -c -k --sequesterRsrc --keepParent dist/MarkPaste.app dist/MarkPaste.app.zip
+          lipo -info dist/TidyPaste.app/Contents/MacOS/tp
+          codesign --verify --deep --strict --verbose=2 dist/TidyPaste.app
+          ditto -c -k --sequesterRsrc --keepParent dist/TidyPaste.app dist/TidyPaste.app.zip
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MarkPaste.app
-          path: dist/MarkPaste.app.zip
+          name: TidyPaste.app
+          path: dist/TidyPaste.app.zip
 
       - name: Upload to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -71,7 +71,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/MarkPaste.app.zip --clobber
+            gh release upload "$TAG" dist/TidyPaste.app.zip --clobber
           else
-            gh release create "$TAG" dist/MarkPaste.app.zip --title "$TAG" --generate-notes
+            gh release create "$TAG" dist/TidyPaste.app.zip --title "$TAG" --generate-notes
           fi

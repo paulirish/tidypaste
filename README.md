@@ -1,8 +1,8 @@
-# MarkPaste
+# TidyPaste
 
 Fix whatever's on your clipboard so a normal `Cmd+V` pastes **clean rich text** into Google Docs, Gmail, and Slack, and **Markdown** into editors, GitHub, and prompts. Works both ways (`HTML <-> Markdown`).
 
-Use the **[web app](https://paulirish.github.io/markpaste/)**, trigger **`MarkPaste.app`** from Spotlight/Raycast, or run `npx markpaste`.
+Use the **[web app](https://paulirish.github.io/tidypaste/)**, trigger **`TidyPaste.app`** from Spotlight/Raycast, or run `npx tidypaste`.
 
 ## Why?
 
@@ -13,7 +13,7 @@ Copy some text off a webpage, LLM chat, or Google Doc and you're stuck with bad 
 - Pasting into an editor, GitHub issue, or prompt dumps flat plain text with all links and structure lost.
 - Going the other way (copying raw Markdown into Docs or Gmail) pastes literal `##`s and `**asterisks**` instead of formatted text.
 
-Your OS clipboard actually has separate slots for `text/plain` and `text/html`. MarkPaste populates **both** at once:
+Your OS clipboard actually has separate slots for `text/plain` and `text/html`. TidyPaste populates **both** at once:
 
 | If you copied...         | `text/plain` gets                                         | `text/html` gets                                                    |
 | :----------------------- | :-------------------------------------------------------- | :------------------------------------------------------------------ |
@@ -33,7 +33,7 @@ Web clipboards are full of weird DOM cruft. Before converting, `cleanHTML()` str
 
 ## Web app
 
-**[paulirish.github.io/markpaste](https://paulirish.github.io/markpaste/)** (100% client-side; nothing leaves your browser)
+**[paulirish.github.io/tidypaste](https://paulirish.github.io/tidypaste/)** (100% client-side; nothing leaves your browser)
 
 Paste rich text or Markdown into the top box, then click **Copy Markdown and Rich HTML to clipboard**.
 
@@ -41,26 +41,26 @@ Every paste runs through both **[Turndown](https://github.com/mixmark-io/turndow
 
 You can also inspect the cleaned HTML directly, toggle tag stripping vs. style-only stripping, and preview the rendered output.
 
-## macOS app (`MarkPaste.app`) & CLI
+## macOS app (`TidyPaste.app`) & CLI
 
-`MarkPaste.app` is a headless macOS launcher for **Spotlight**, **Raycast**, or **Alfred** (no window opens). Copy anything, trigger `MarkPaste`, and `Cmd+V`: your clipboard is rewritten in-place.
+`TidyPaste.app` is a headless macOS launcher for **Spotlight**, **Raycast**, or **Alfred** (no window opens). Copy anything, trigger `TidyPaste`, and `Cmd+V`: your clipboard is rewritten in-place.
 
 Requires **Node.js >= 24**.
 
 Install via terminal (skips browser Gatekeeper quarantine):
 
 ```bash
-curl -fL https://github.com/paulirish/markpaste/releases/latest/download/MarkPaste.app.zip -o /tmp/MarkPaste.app.zip \
-  && rm -rf /Applications/MarkPaste.app \
-  && ditto -xk /tmp/MarkPaste.app.zip /Applications \
-  && mdimport /Applications/MarkPaste.app \
-  && rm /tmp/MarkPaste.app.zip
+curl -fL https://github.com/paulirish/tidypaste/releases/latest/download/TidyPaste.app.zip -o /tmp/TidyPaste.app.zip \
+  && rm -rf /Applications/TidyPaste.app \
+  && ditto -xk /tmp/TidyPaste.app.zip /Applications \
+  && mdimport /Applications/TidyPaste.app \
+  && rm /tmp/TidyPaste.app.zip
 ```
 
-Or download `MarkPaste.app.zip` from [GitHub Releases](https://github.com/paulirish/markpaste/releases/latest), move `MarkPaste.app` into `/Applications`, and clear quarantine (the app is ad-hoc signed, not notarized):
+Or download `TidyPaste.app.zip` from [GitHub Releases](https://github.com/paulirish/tidypaste/releases/latest), move `TidyPaste.app` into `/Applications`, and clear quarantine (the app is ad-hoc signed, not notarized):
 
 ```bash
-xattr -cr /Applications/MarkPaste.app
+xattr -cr /Applications/TidyPaste.app
 ```
 
 ### CLI
@@ -68,11 +68,11 @@ xattr -cr /Applications/MarkPaste.app
 Runs the same in-place macOS clipboard conversion from your terminal:
 
 ```bash
-npx markpaste
+npx tidypaste
 
 # or install globally
-pnpm add -g markpaste
-markpaste
+pnpm add -g tidypaste
+tidypaste
 ```
 
 (Pass `--stdio` to read `{"html", "text"}` JSON on stdin and write `{"html", "markdown"}` JSON to stdout without touching the OS clipboard.)
@@ -82,7 +82,7 @@ markpaste
 Works in Node.js (via `linkedom`) and browsers:
 
 ```js
-import {convert, cleanHTML} from 'markpaste';
+import {convert, cleanHTML} from 'tidypaste';
 
 const markdown = await convert(html); // default: Turndown + cleanHTML()
 const pandocMd = await convert(html, {converter: 'pandoc'}); // Pandoc via WASM
@@ -96,11 +96,11 @@ const safeHtml = cleanHTML(html); // just the scrubbed semantic HTML
 pnpm install
 pnpm start            # web UI at http://localhost:7025
 pnpm test             # tsc + node:test + playwright
-pnpm run install:app  # build & install MarkPaste.app into /Applications
+pnpm run install:app  # build & install TidyPaste.app into /Applications
 ```
 
 `pandoc.wasm` comes from [haskell-wasm/pandoc-wasm](https://github.com/haskell-wasm/pandoc-wasm) (built via a [fork](https://github.com/paulirish/pandoc-wasm) after upstream's 90-day GitHub Actions artifacts expired).
 
 ---
 
-Apache-2.0 · [![npm version](https://img.shields.io/npm/v/markpaste.svg)](https://www.npmjs.com/package/markpaste)
+Apache-2.0 · [![npm version](https://img.shields.io/npm/v/tidypaste.svg)](https://www.npmjs.com/package/tidypaste)

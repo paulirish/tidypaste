@@ -89,7 +89,7 @@ async function runComparison() {
     } else {
       console.log('  ❌ Mismatch - Diffing...');
 
-      const tmpDir = path.join(os.tmpdir(), 'markpaste-comp');
+      const tmpDir = path.join(os.tmpdir(), 'tidypaste-comp');
       if (!existsSync(tmpDir)) mkdirSync(tmpDir);
 
       const tFile = path.join(tmpDir, 'turndown.md');

@@ -4,12 +4,12 @@ set -e
 # Repository root
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIST_DIR="$REPO_ROOT/dist"
-APP_DIR="$DIST_DIR/MarkPaste.app"
+APP_DIR="$DIST_DIR/TidyPaste.app"
 CONTENTS_DIR="$APP_DIR/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
 RESOURCES_DIR="$CONTENTS_DIR/Resources"
 
-echo "=== Building MarkPaste.app in dist/ ==="
+echo "=== Building TidyPaste.app in dist/ ==="
 
 # Clean and recreate APP_DIR structure
 rm -rf "$APP_DIR"
@@ -26,12 +26,12 @@ cp "$REPO_ROOT/mac/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
 
 # 1. Compile universal Objective-C launcher binary (Apple Silicon + Intel)
 echo "Compiling launcher binary..."
-clang -O3 -Wall -Wextra -Werror -fobjc-arc -mmacosx-version-min=12.0 -arch arm64 -arch x86_64 -framework AppKit "$REPO_ROOT/mac/launcher.m" -o "$MACOS_DIR/mp"
-chmod +x "$MACOS_DIR/mp"
+clang -O3 -Wall -Wextra -Werror -fobjc-arc -mmacosx-version-min=12.0 -arch arm64 -arch x86_64 -framework AppKit "$REPO_ROOT/mac/launcher.m" -o "$MACOS_DIR/tp"
+chmod +x "$MACOS_DIR/tp"
 
 # 2. Bundle CLI and dependencies into a single tree-shaken ES module
-echo "Bundling CLI into markpaste.mjs..."
-"$REPO_ROOT/node_modules/.bin/esbuild" "$REPO_ROOT/bin/markpaste" \
+echo "Bundling CLI into tidypaste.mjs..."
+"$REPO_ROOT/node_modules/.bin/esbuild" "$REPO_ROOT/bin/tidypaste" \
   --bundle \
   --tree-shaking=true \
   --platform=node \
@@ -39,10 +39,10 @@ echo "Bundling CLI into markpaste.mjs..."
   --target=node24 \
   --external:./pandoc.js \
   --minify \
-  --outfile="$RESOURCES_DIR/markpaste.mjs"
+  --outfile="$RESOURCES_DIR/tidypaste.mjs"
 
 # 3. Ad-hoc sign the app bundle
 echo "Signing app bundle (ad-hoc)..."
 codesign --force --deep --sign - "$APP_DIR"
 
-echo "=== MarkPaste.app ($APP_VERSION) build completed! ==="
+echo "=== TidyPaste.app ($APP_VERSION) build completed! ==="

@@ -1,5 +1,5 @@
 {
-  "name": "markpaste",
+  "name": "tidypaste",
   "version": "0.0.10",
   "description": "HTML and Markdown, perfected for pasting into documents, emails, and more. So isomorphic. lol.",
   "keywords": [
@@ -12,10 +12,10 @@
   "author": "Paul Irish <npm@paul.irish>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/paulirish/markpaste"
+    "url": "https://github.com/paulirish/tidypaste"
   },
   "bin": {
-    "markpaste": "bin/markpaste"
+    "tidypaste": "bin/tidypaste"
   },
   "type": "module",
   "main": "src/index.js",
@@ -29,7 +29,7 @@
     "test:web": "playwright test",
     "test:node": "node --test test/node/**/*.test.js",
     "build:app": "./scripts/build-app.sh",
-    "install:app": "pnpm run build:app && rm -rf /Applications/MarkPaste.app && mv dist/MarkPaste.app /Applications/ && mdimport /Applications/MarkPaste.app"
+    "install:app": "pnpm run build:app && rm -rf /Applications/TidyPaste.app && mv dist/TidyPaste.app /Applications/ && mdimport /Applications/TidyPaste.app"
   },
   "dependencies": {
     "@bjorn3/browser_wasi_shim": "^0.4.2",
@@ -56,7 +56,7 @@
   "packageManager": "pnpm@10.22.0",
   "pnpm": {
     "overrides": {
-      "markpaste": "link:"
+      "tidypaste": "link:"
     }
   }
 }

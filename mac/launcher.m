@@ -4,7 +4,7 @@
 #import <stdlib.h>
 
 static void showError(NSString *title, NSString *message) {
-    NSString *safeTitle = title ?: @"MarkPaste Error";
+    NSString *safeTitle = title ?: @"TidyPaste Error";
     NSString *safeMessage = message ?: @"";
     fprintf(stderr, "%s: %s\n", safeTitle.UTF8String, safeMessage.UTF8String);
     if (getenv("MP_NO_DIALOG") != NULL) {
@@ -102,16 +102,16 @@ int main(int argc, const char *argv[]) {
     signal(SIGPIPE, SIG_IGN);
 
     @autoreleasepool {
-        NSString *scriptPath = [NSBundle.mainBundle pathForResource:@"markpaste" ofType:@"mjs"];
+        NSString *scriptPath = [NSBundle.mainBundle pathForResource:@"tidypaste" ofType:@"mjs"];
         if (!scriptPath) {
-            showError(@"MarkPaste Error", @"Cannot find bundled markpaste.mjs inside the application bundle.");
+            showError(@"TidyPaste Error", @"Cannot find bundled tidypaste.mjs inside the application bundle.");
             return 1;
         }
 
         NSString *nodePath = findNodeExecutable();
         if (!nodePath) {
             showError(@"Node.js Missing",
-                      @"MarkPaste requires Node.js to be installed. Please install Node.js (e.g. via Homebrew or nodejs.org) and try again.");
+                      @"TidyPaste requires Node.js to be installed. Please install Node.js (e.g. via Homebrew or nodejs.org) and try again.");
             return 1;
         }
 
@@ -126,7 +126,7 @@ int main(int argc, const char *argv[]) {
         NSError *jsonError = nil;
         NSData *stdinData = [NSJSONSerialization dataWithJSONObject:inputObj options:0 error:&jsonError];
         if (!stdinData) {
-            showError(@"MarkPaste Error", jsonError.localizedDescription ?: @"Failed to encode clipboard payload.");
+            showError(@"TidyPaste Error", jsonError.localizedDescription ?: @"Failed to encode clipboard payload.");
             return 1;
         }
 
@@ -144,7 +144,7 @@ int main(int argc, const char *argv[]) {
 
         NSError *launchError = nil;
         if (![task launchAndReturnError:&launchError]) {
-            showError(@"MarkPaste Error", launchError.localizedDescription ?: @"Failed to launch Node.js.");
+            showError(@"TidyPaste Error", launchError.localizedDescription ?: @"Failed to launch Node.js.");
             return 1;
         }
 
@@ -169,7 +169,7 @@ int main(int argc, const char *argv[]) {
         dispatch_time_t timeout = dispatch_time(DISPATCH_TIME_NOW, (int64_t)(15 * NSEC_PER_SEC));
         if (dispatch_group_wait(group, timeout) != 0) {
             [task terminate];
-            showError(@"MarkPaste Error", @"MarkPaste conversion timed out.");
+            showError(@"TidyPaste Error", @"TidyPaste conversion timed out.");
             return 1;
         }
         [task waitUntilExit];
@@ -177,7 +177,7 @@ int main(int argc, const char *argv[]) {
         if (task.terminationStatus != 0) {
             NSString *errMsg = errData ? [[NSString alloc] initWithData:errData encoding:NSUTF8StringEncoding] : nil;
             errMsg = [errMsg stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-            showError(@"MarkPaste Error", errMsg.length > 0 ? errMsg : @"MarkPaste failed with an unknown error.");
+            showError(@"TidyPaste Error", errMsg.length > 0 ? errMsg : @"TidyPaste failed with an unknown error.");
             return 1;
         }
 
@@ -185,7 +185,7 @@ int main(int argc, const char *argv[]) {
         NSString *outHtml = [outputObj[@"html"] isKindOfClass:NSString.class] ? outputObj[@"html"] : nil;
         NSString *outMarkdown = [outputObj[@"markdown"] isKindOfClass:NSString.class] ? outputObj[@"markdown"] : nil;
         if (!outHtml || !outMarkdown) {
-            showError(@"MarkPaste Error", jsonError.localizedDescription ?: @"Invalid output from markpaste.");
+            showError(@"TidyPaste Error", jsonError.localizedDescription ?: @"Invalid output from tidypaste.");
             return 1;
         }
 

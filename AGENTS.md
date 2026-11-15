@@ -1,6 +1,6 @@
 ## Project Overview
 
-MarkPaste is a web-based utility for converting rich text to Markdown. The core technologies are HTML, CSS, and JavaScript, with Playwright for testing.
+TidyPaste is a web-based utility and macOS CLI/app for cleaning HTML and converting between rich text and Markdown on the clipboard. The core technologies are HTML, CSS, and JavaScript, with Playwright for testing.
 
 ## File Structure
 
@@ -16,7 +16,7 @@ MarkPaste is a web-based utility for converting rich text to Markdown. The core 
 - `src/index.js`: The library entry point. (for node or bundling)
 
 - Also:
-  - `bin/markpaste`: The CLI tool for macOS clipboard integration.
+  - `bin/tidypaste`: The CLI tool for macOS clipboard integration.
   - `test/web/`: Playwright tests for core application functionality.
   - `test/node/`: Node.js unit tests for library logic.
   - `third_party/`: External assets like `pandoc.wasm`.

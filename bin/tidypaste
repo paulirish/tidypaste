@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * markpaste
+ * tidypaste
  *
  * 1. Reads HTML from the clipboard (via raw hex from osascript)
- * 2. Cleans and converts it to Markdown using MarkPaste
+ * 2. Cleans and converts it to Markdown using TidyPaste
  * 3. Saves Markdown as Plain Text and Cleaned HTML as HTML back to clipboard
  * 4. Verifies the set content.
  */

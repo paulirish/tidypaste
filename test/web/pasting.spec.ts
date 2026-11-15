@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 
-test.describe('MarkPaste functionality', () => {
+test.describe('TidyPaste functionality', () => {
   test.beforeEach(async ({page}) => {
     await page.goto('http://127.0.0.1:7025/index.html');
     await expect(page.locator('#loadingOverlay')).toHaveClass(/hidden/);

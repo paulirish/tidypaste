@@ -8,7 +8,7 @@ import os from 'node:os';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
-const CLIP_TOOL = path.join(REPO_ROOT, 'bin/markpaste');
+const CLIP_TOOL = path.join(REPO_ROOT, 'bin/tidypaste');
 const UTF8_ENV = {...process.env, LANG: 'en_US.UTF-8', LC_CTYPE: 'UTF-8'};
 
 /** @returns {string} */
@@ -31,7 +31,7 @@ function writeClipboardHtml(html) {
 
 // This test only works on macOS
 if (os.platform() === 'darwin') {
-  test('markpaste cli: round-trip conversion', async () => {
+  test('tidypaste cli: round-trip conversion', async () => {
     const testContent = '<h1>Test</h1><p><b>Bold</b></p>';
 
     // 1. Set initial clipboard state
@@ -39,7 +39,7 @@ if (os.platform() === 'darwin') {
     const setScript = `set the clipboard to {«class HTML»:«data HTML${htmlHex}», text:"${testContent}"}`;
     spawnSync('osascript', ['-e', setScript]);
 
-    // 2. Run markpaste
+    // 2. Run tidypaste
     execSync(`"${CLIP_TOOL}"`, {encoding: 'utf8'});
 
     // 3. Verify Plain Text flavor (should be Markdown)
@@ -53,13 +53,13 @@ if (os.platform() === 'darwin') {
     assert.strictEqual(resultHtml.toLowerCase().includes('<b>bold</b>'), true);
   });
 
-  test('markpaste cli: markdown to html conversion', async () => {
+  test('tidypaste cli: markdown to html conversion', async () => {
     const markdownInput = '# MD Test\n\n- item 1';
 
     // 1. Set clipboard to plain text only (no HTML flavor)
     execSync('pbcopy', {input: markdownInput});
 
-    // 2. Run markpaste
+    // 2. Run tidypaste
     execSync(`"${CLIP_TOOL}"`, {encoding: 'utf8'});
 
     // 3. Verify HTML flavor (should be rendered HTML)
@@ -72,7 +72,7 @@ if (os.platform() === 'darwin') {
     assert.strictEqual(plainText, markdownInput);
   });
 
-  test('markpaste cli: preserves non-ASCII plain text when launched without LANG (Spotlight env)', async () => {
+  test('tidypaste cli: preserves non-ASCII plain text when launched without LANG (Spotlight env)', async () => {
     const markdownInput = '# MD Test\n\nI hope you’re feeling 100° better — really!';
 
     execSync('pbcopy', {input: markdownInput, env: UTF8_ENV});
@@ -87,7 +87,7 @@ if (os.platform() === 'darwin') {
     assert.strictEqual(plainText, markdownInput);
   });
 
-  test('markpaste cli: --stdio converts HTML and Markdown via JSON', () => {
+  test('tidypaste cli: --stdio converts HTML and Markdown via JSON', () => {
     const htmlResult = JSON.parse(
       execSync(`"${CLIP_TOOL}" --stdio`, {
         input: JSON.stringify({html: '<h1>Hi</h1><p><b>Bold</b> — 100°</p>', text: null}),
@@ -108,9 +108,9 @@ if (os.platform() === 'darwin') {
     assert.strictEqual(mdResult.html.includes('<li>item — you’re 100°</li>'), true);
   });
 
-  describe('MarkPaste.app bundle', () => {
-    const appDir = path.join(REPO_ROOT, 'dist/MarkPaste.app');
-    const appBin = path.join(appDir, 'Contents/MacOS/mp');
+  describe('TidyPaste.app bundle', () => {
+    const appDir = path.join(REPO_ROOT, 'dist/TidyPaste.app');
+    const appBin = path.join(appDir, 'Contents/MacOS/tp');
     const spotlightEnv = {
       PATH: process.env.CI ? `/usr/bin:/bin:${path.dirname(process.execPath)}` : '/usr/bin:/bin',
       HOME: process.env.HOME,
@@ -169,7 +169,7 @@ if (os.platform() === 'darwin') {
     });
   });
 } else {
-  test('markpaste cli: skipped on non-macOS', () => {
+  test('tidypaste cli: skipped on non-macOS', () => {
     // Pass
   });
 }
