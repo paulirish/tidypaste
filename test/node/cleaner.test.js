@@ -78,3 +78,25 @@ test('cleaner: cleanHTML should handle data-math elements correctly', async () =
   assert.strictEqual(cleaned.includes('KaTeX Math'), false); // Inner children should be discarded
 });
 
+test('cleaner: merges adjacent identical inline formatting tags', async () => {
+  const html = '<p><b>foo</b><b>bar</b> and <i>hello </i><i>world</i></p>';
+  const cleaned = cleanHTML(html);
+  assert.ok(cleaned.toUpperCase().includes('<B>FOOBAR</B>'));
+  assert.ok(cleaned.toUpperCase().includes('<I>HELLO WORLD</I>'));
+});
+
+test('cleaner: inverts code containing anchor tag', async () => {
+  const html = '<p><code><a href="https://example.com">myFunc()</a></code></p>';
+  const cleaned = cleanHTML(html);
+  assert.ok(cleaned.toUpperCase().includes('<A HREF="HTTPS://EXAMPLE.COM"><CODE>MYFUNC()</CODE></A>'));
+});
+
+test('cleaner: preserves table align, colspan and ol start attributes', async () => {
+  const html = '<ol start="5"><li>Five</li></ol><table><thead><tr><th align="center" colspan="2">Merged</th></tr></thead></table>';
+  const cleaned = cleanHTML(html);
+  assert.ok(cleaned.toLowerCase().includes('start="5"'));
+  assert.ok(cleaned.toLowerCase().includes('align="center"'));
+  assert.ok(cleaned.toLowerCase().includes('colspan="2"'));
+});
+
+
