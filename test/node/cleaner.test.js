@@ -91,6 +91,12 @@ test('cleaner: inverts code containing anchor tag', async () => {
   assert.ok(cleaned.toUpperCase().includes('<A HREF="HTTPS://EXAMPLE.COM"><CODE>MYFUNC()</CODE></A>'));
 });
 
+test('cleaner: wraps bare <pre> without <code> in <code> tag', async () => {
+  const html = '<pre>const x = 1;</pre>';
+  const cleaned = cleanHTML(html);
+  assert.ok(cleaned.toUpperCase().includes('<PRE><CODE>'));
+});
+
 test('cleaner: preserves table align, colspan and ol start attributes', async () => {
   const html = '<ol start="5"><li>Five</li></ol><table><thead><tr><th align="center" colspan="2">Merged</th></tr></thead></table>';
   const cleaned = cleanHTML(html);

@@ -73,11 +73,26 @@ const ALLOWED_ATTRIBUTES = {
 };
 
 /**
- * Normalizes DOM tree by hoisting links out of code tags and merging adjacent inline formatting.
+ * Normalizes DOM tree by wrapping bare pre childNodes in code tags, hoisting links out of code tags,
+ * and merging adjacent inline formatting.
  * @param {HTMLElement} root
  */
 function normalizeTree(root) {
-  // 1. Hoist links out of code tags: <code><a href="...">text</a></code> -> <a href="..."><code>text</code></a>
+  // 1. Wrap childNodes of bare <pre> without <code> so Turndown's built-in fencedCodeBlock rule handles it
+  const preElements = Array.from(root.querySelectorAll('pre'));
+  for (const pre of preElements) {
+    if (!pre.querySelector('code')) {
+      const code = documentGlobal.createElement('code');
+      const preClass = pre.getAttribute('class');
+      if (preClass) code.setAttribute('class', preClass);
+      while (pre.firstChild) {
+        code.appendChild(pre.firstChild);
+      }
+      pre.appendChild(code);
+    }
+  }
+
+  // 2. Hoist links out of code tags: <code><a href="...">text</a></code> -> <a href="..."><code>text</code></a>
   const codeLinks = Array.from(root.querySelectorAll('code > a'));
   for (const a of codeLinks) {
     const code = a.parentElement;

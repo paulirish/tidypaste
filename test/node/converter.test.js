@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert';
 import {getConverter} from '../../src/converter.js';
+import {cleanHTML} from '../../src/cleaner.js';
 
 test('converter: turndown should convert HTML to Markdown', async () => {
   const converter = await getConverter('turndown');
@@ -73,7 +74,7 @@ test('converter: turndown handles colspan in table cells', async () => {
 
 test('converter: turndown converts bare <pre> without <code> to fenced block', async () => {
   const converter = await getConverter('turndown');
-  const html = '<pre>line 1\n  line 2\nline 3</pre>';
+  const html = cleanHTML('<pre>line 1\n  line 2\nline 3</pre>');
   const md = converter.convert(html);
   assert.ok(md.startsWith('```'));
   assert.ok(md.includes('line 1\n  line 2\nline 3'));
@@ -82,7 +83,7 @@ test('converter: turndown converts bare <pre> without <code> to fenced block', a
 
 test('converter: turndown keeps <code><a href="...">...</a></code> clickable', async () => {
   const converter = await getConverter('turndown');
-  const html = '<p><code><a href="https://example.com">https://example.com</a></code></p>';
+  const html = cleanHTML('<p><code><a href="https://example.com">https://example.com</a></code></p>');
   const md = converter.convert(html);
   assert.strictEqual(md.trim(), '[`https://example.com`](https://example.com)');
 });
