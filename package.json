@@ -30,9 +30,9 @@
     "test:web": "playwright test",
     "test:node": "node --test test/node/**/*.test.js",
     "build:app": "./scripts/build-app.sh",
-    "install:app": "pnpm run build:app && rm -rf /Applications/TidyPaste.app && mv dist/TidyPaste.app /Applications/ && mdimport /Applications/TidyPaste.app",
-    "build:unquote": "./scripts/build-unquote-app.sh",
-    "install:unquote": "pnpm run build:unquote && rm -rf /Applications/UnquotePaste.app && mv dist/UnquotePaste.app /Applications/ && mdimport /Applications/UnquotePaste.app"
+    "install:app": "./scripts/build-app.sh tidypaste --install",
+    "build:unquote": "./scripts/build-app.sh unquote",
+    "install:unquote": "./scripts/build-app.sh unquote --install"
   },
   "dependencies": {
     "@bjorn3/browser_wasi_shim": "^0.4.2",
