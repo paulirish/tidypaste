@@ -25,7 +25,7 @@ cp "$REPO_ROOT/unquotepaste/Info.plist" "$CONTENTS_DIR/Info.plist"
 APP_VERSION=$(node -p "require('$REPO_ROOT/package.json').version")
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $APP_VERSION" "$CONTENTS_DIR/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $APP_VERSION" "$CONTENTS_DIR/Info.plist"
-cp "$REPO_ROOT/mac/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
+cp "$REPO_ROOT/unquotepaste/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
 cp "$MARKED_UMD" "$RESOURCES_DIR/marked.js"
 
 BUILD_TMP=$(mktemp -d)
